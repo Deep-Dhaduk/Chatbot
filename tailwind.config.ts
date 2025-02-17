@@ -8,10 +8,6 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
-    fontFamily: {
-      sans: ['geist'],
-      mono: ['geist-mono'],
-    },
     extend: {
       borderRadius: {
         lg: 'var(--radius)',
@@ -69,6 +65,11 @@ const config: Config = {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        neutral: {
+          200: "var(--neutral-200)",
+          600: "var(--neutral-600)",
+          900: "var(--neutral-900)",
+        }
       },
     },
   },

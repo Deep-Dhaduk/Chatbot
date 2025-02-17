@@ -20,15 +20,15 @@ export function SubmitButton({
       type={pending ? 'button' : 'submit'}
       aria-disabled={pending || isSuccessful}
       disabled={pending || isSuccessful}
-      className="relative"
+      className="relative dark:bg-neutral-200"
     >
-      {children}
-
       {(pending || isSuccessful) && (
-        <span className="animate-spin absolute right-4">
+        <span className="animate-spin">
           <LoaderIcon />
         </span>
       )}
+
+      {children}
 
       <output aria-live="polite" className="sr-only">
         {pending || isSuccessful ? 'Loading' : 'Submit form'}

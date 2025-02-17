@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Toaster } from 'sonner';
-
+import { Inter } from "next/font/google";
 import { ThemeProvider } from '@/components/theme-provider';
 
 import './globals.css';
@@ -35,6 +35,8 @@ const THEME_COLOR_SCRIPT = `\
   updateThemeColor();
 })();`;
 
+const inter = Inter({ subsets: ["latin"] });
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -56,7 +58,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased">
+      <body className={`${inter.className} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
