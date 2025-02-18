@@ -26,15 +26,9 @@ export function AppSidebar({ user }: { user: User | undefined }) {
     <Sidebar className="group-data-[side=left]:border-r group-data-[side=left]:border-r-neutral-200">
       <SidebarHeader className='pt-0 px-0'>
         <SidebarMenu className='gap-4'>
-          <Link
-            href="/"
-            onClick={() => {
-              setOpenMobile(false);
-            }}
-            className="text-sm text-neutral-900 font-medium px-6 border-b border-neutral-200 py-3 sm:block hidden h-11"
-          >
+          <p className="text-sm text-neutral-900 font-medium px-6 border-b border-neutral-200 py-3 sm:block hidden h-11">
             Chats
-          </Link>
+          </p>
           <div className='flex items-center sm:hidden justify-between w-full px-4 pt-3'>
             <Link
               href="/"
