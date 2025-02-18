@@ -13,6 +13,7 @@ import {
   LoaderIcon,
   PencilEditIcon,
   SparklesIcon,
+  UserIcon,
 } from './icons';
 import { Markdown } from './markdown';
 import { MessageActions } from './message-actions';
@@ -25,6 +26,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
 import { MessageEditor } from './message-editor';
 import { DocumentPreview } from './document-preview';
 import { MessageReasoning } from './message-reasoning';
+import Image from 'next/image';
 
 const PurePreviewMessage = ({
   chatId,
@@ -52,14 +54,14 @@ const PurePreviewMessage = ({
   return (
     <AnimatePresence>
       <motion.div
-        className="w-full mx-auto max-w-3xl px-4 group/message"
+        className="w-full mx-auto max-w-[700px] group/message"
         initial={{ y: 5, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         data-role={message.role}
       >
         <div
           className={cn(
-            'flex gap-4 w-full group-data-[role=user]/message:ml-auto group-data-[role=user]/message:max-w-2xl',
+            'flex flex-col gap-4 w-full',
             {
               'w-full': mode === 'edit',
               'group-data-[role=user]/message:w-fit': mode !== 'edit',
@@ -67,10 +69,20 @@ const PurePreviewMessage = ({
           )}
         >
           {message.role === 'assistant' && (
-            <div className="size-8 flex items-center rounded-full justify-center ring-1 shrink-0 ring-border bg-background">
-              <div className="translate-y-px">
-                <SparklesIcon size={14} />
+            <div className="flex items-center rounded-full gap-2">
+              <div className='size-8 flex items-center justify-center border border-neutral-200 rounded-full overflow-hidden bg-white'>
+                <Image src="/images/logo.svg" alt='logo' width={28} height={28} />
               </div>
+              <p className='text-neutral-900 font-bold text-xs leading-5'>FranChat</p>
+            </div>
+          )}
+
+          {message.role === 'user' && (
+            <div className="flex items-center rounded-full gap-2">
+              <div className='size-8 flex items-center justify-center rounded-full bg-neutral-100 shadow'>
+                <UserIcon />
+              </div>
+              <p className='text-neutral-900 font-bold text-xs leading-5'>You</p>
             </div>
           )}
 
@@ -95,7 +107,7 @@ const PurePreviewMessage = ({
 
             {(message.content || message.reasoning) && mode === 'view' && (
               <div className="flex flex-row gap-2 items-start">
-                {message.role === 'user' && !isReadonly && (
+                {/* {message.role === 'user' && !isReadonly && (
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
@@ -110,13 +122,10 @@ const PurePreviewMessage = ({
                     </TooltipTrigger>
                     <TooltipContent>Edit message</TooltipContent>
                   </Tooltip>
-                )}
+                )} */}
 
                 <div
-                  className={cn('flex flex-col gap-4', {
-                    'bg-primary text-primary-foreground px-3 py-2 rounded-xl':
-                      message.role === 'user',
-                  })}
+                  className={cn('flex flex-col gap-4 text-[#323845] dark:text-[#E5E9F0] text-sm')}
                 >
                   <Markdown>{message.content as string}</Markdown>
                 </div>
@@ -202,7 +211,7 @@ const PurePreviewMessage = ({
               </div>
             )}
 
-            {!isReadonly && (
+            {/* {!isReadonly && (
               <MessageActions
                 key={`action-${message.id}`}
                 chatId={chatId}
@@ -210,7 +219,7 @@ const PurePreviewMessage = ({
                 vote={vote}
                 isLoading={isLoading}
               />
-            )}
+            )} */}
           </div>
         </div>
       </motion.div>
@@ -243,25 +252,28 @@ export const ThinkingMessage = () => {
 
   return (
     <motion.div
-      className="w-full mx-auto max-w-3xl px-4 group/message "
+      className="w-full mx-auto max-w-[700px] group/message "
       initial={{ y: 5, opacity: 0 }}
       animate={{ y: 0, opacity: 1, transition: { delay: 1 } }}
       data-role={role}
     >
       <div
         className={cx(
-          'flex gap-4 group-data-[role=user]/message:px-3 w-full group-data-[role=user]/message:w-fit group-data-[role=user]/message:ml-auto group-data-[role=user]/message:max-w-2xl group-data-[role=user]/message:py-2 rounded-xl',
+          'flex flex-col gap-4 group-data-[role=user]/message:px-3 w-full group-data-[role=user]/message:w-fit group-data-[role=user]/message:ml-auto group-data-[role=user]/message:max-w-2xl group-data-[role=user]/message:py-2 rounded-xl',
           {
             'group-data-[role=user]/message:bg-muted': true,
           },
         )}
       >
-        <div className="size-8 flex items-center rounded-full justify-center ring-1 shrink-0 ring-border">
-          <SparklesIcon size={14} />
+        <div className="flex items-center rounded-full gap-2">
+          <div className='size-8 flex items-center justify-center gap-2 border border-neutral-200 rounded-full overflow-hidden bg-white'>
+            <Image src="/images/logo.svg" alt='logo' width={28} height={28} />
+          </div>
+          <p className='text-neutral-900 font-bold text-xs leading-5'>FranChat</p>
         </div>
 
         <div className="flex flex-col gap-2 w-full">
-          <div className="flex flex-col gap-4 text-muted-foreground">
+          <div className="flex flex-col gap-4 text-[#323845] dark:text-[#E5E9F0] text-sm">
             Thinking...
           </div>
         </div>

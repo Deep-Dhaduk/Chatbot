@@ -27,8 +27,8 @@ import { ArrowUpIcon, PaperclipIcon, StopIcon } from './icons';
 import { PreviewAttachment } from './preview-attachment';
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
-import { SuggestedActions } from './suggested-actions';
 import equal from 'fast-deep-equal';
+import { Mic, Send } from 'lucide-react';
 
 function PureMultimodalInput({
   chatId,
@@ -43,6 +43,8 @@ function PureMultimodalInput({
   append,
   handleSubmit,
   className,
+  setUploadQueue,
+  uploadQueue
 }: {
   chatId: string;
   input: string;
@@ -64,6 +66,8 @@ function PureMultimodalInput({
     chatRequestOptions?: ChatRequestOptions,
   ) => void;
   className?: string;
+  setUploadQueue: Dispatch<SetStateAction<string[]>>,
+  uploadQueue: string[]
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { width } = useWindowSize();
@@ -115,7 +119,6 @@ function PureMultimodalInput({
   };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploadQueue, setUploadQueue] = useState<Array<string>>([]);
 
   const submitForm = useCallback(() => {
     window.history.replaceState({}, '', `/chat/${chatId}`);
@@ -190,27 +193,21 @@ function PureMultimodalInput({
         setUploadQueue([]);
       }
     },
-    [setAttachments],
+    [setAttachments,setUploadQueue],
   );
 
   return (
-    <div className="relative w-full flex flex-col gap-4">
-      {messages.length === 0 &&
-        attachments.length === 0 &&
-        uploadQueue.length === 0 && (
-          <SuggestedActions append={append} chatId={chatId} />
-        )}
-
-      <input
+    <div className="relative w-full flex flex-col gap-4 justify-between">
+      {/* <input
         type="file"
         className="fixed -top-4 -left-4 size-0.5 opacity-0 pointer-events-none"
         ref={fileInputRef}
         multiple
         onChange={handleFileChange}
         tabIndex={-1}
-      />
+      /> */}
 
-      {(attachments.length > 0 || uploadQueue.length > 0) && (
+      {/* {(attachments.length > 0 || uploadQueue.length > 0) && (
         <div className="flex flex-row gap-2 overflow-x-scroll items-end">
           {attachments.map((attachment) => (
             <PreviewAttachment key={attachment.url} attachment={attachment} />
@@ -228,18 +225,18 @@ function PureMultimodalInput({
             />
           ))}
         </div>
-      )}
+      )} */}
 
       <Textarea
         ref={textareaRef}
-        placeholder="Send a message..."
+        placeholder="Tell me What do you want?"
         value={input}
         onChange={handleInput}
         className={cx(
-          'min-h-[24px] max-h-[calc(75dvh)] overflow-hidden resize-none rounded-2xl !text-base bg-muted pb-10 dark:border-zinc-700',
+          'overflow-hidden resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-9 focus-visible:ring-offset-0 focus-visible:ring-1 pr-[70px]',
           className,
         )}
-        rows={2}
+        rows={1}
         autoFocus
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey) {
@@ -253,12 +250,16 @@ function PureMultimodalInput({
           }
         }}
       />
-
+      {/* 
       <div className="absolute bottom-0 p-2 w-fit flex flex-row justify-start">
         <AttachmentsButton fileInputRef={fileInputRef} isLoading={isLoading} />
+      </div> */}
+
+      <div className="absolute bottom-0 right-10 size-9 !bg-transparent text-[#737B8F] flex items-center justify-center">
+        <Mic size={18} />
       </div>
 
-      <div className="absolute bottom-0 right-0 p-2 w-fit flex flex-row justify-end">
+      <div className="absolute bottom-0 right-0 size-9 bg-neutral-900 rounded-r-lg dark:bg-neutral-200">
         {isLoading ? (
           <StopButton stop={stop} setMessages={setMessages} />
         ) : (
@@ -317,7 +318,7 @@ function PureStopButton({
 }) {
   return (
     <Button
-      className="rounded-full p-1.5 h-fit border dark:border-zinc-600"
+      className="p-0 size-9 !bg-transparent !rounded-r-lg"
       onClick={(event) => {
         event.preventDefault();
         stop();
@@ -342,14 +343,14 @@ function PureSendButton({
 }) {
   return (
     <Button
-      className="rounded-full p-1.5 h-fit border dark:border-zinc-600"
+      className="p-0 size-9 !bg-transparent !rounded-r-lg"
       onClick={(event) => {
         event.preventDefault();
         submitForm();
       }}
       disabled={input.length === 0 || uploadQueue.length > 0}
     >
-      <ArrowUpIcon size={14} />
+      <Send size={14} />
     </Button>
   );
 }

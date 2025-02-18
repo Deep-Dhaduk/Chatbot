@@ -2,16 +2,17 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { useWindowSize } from 'usehooks-ts';
 
-import { ModelSelector } from '@/components/model-selector';
 import { SidebarToggle } from '@/components/sidebar-toggle';
 import { Button } from '@/components/ui/button';
-import { PlusIcon, VercelIcon } from './icons';
 import { useSidebar } from './ui/sidebar';
-import { memo } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
-import { VisibilityType, VisibilitySelector } from './visibility-selector';
+import { memo, useState } from 'react';
+import { VisibilityType } from './visibility-selector';
+import { Settings } from 'lucide-react';
+import SidebarSettings from './sidebar-settings';
+import SignOutModal from './sign-out-modal';
 
 function PureChatHeader({
   chatId,
@@ -29,30 +30,49 @@ function PureChatHeader({
 
   const { width: windowWidth } = useWindowSize();
 
+  const [openSettingSidebar, setOpenSettingSidebar] = useState(false);
+  const [showSignOutModal, setShowSignOutModal] = useState(false);
+
   return (
-    <header className="flex sticky top-0 bg-background py-1.5 items-center px-2 md:px-2 gap-2">
+    <header className="flex justify-between sticky top-0 items-center px-4 md:px-6 gap-2 min-h-11 h-11 border-b bg-background border-neutral-200">
       <SidebarToggle />
+      <Link
+        href="/"
+        className="text-sm text-neutral-900 font-bold flex items-center"
+      >
+        <Image src="/images/logo.svg" alt='logo' width={28} height={28} />
+        <p className='text-neutral-900 font-bold text-sm leading-5 dark:pl-2'>FranChat</p>
+      </Link>
 
-      {(!open || windowWidth < 768) && (
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="outline"
-              className="order-2 md:order-1 md:px-2 px-2 md:h-fit ml-auto md:ml-0"
-              onClick={() => {
-                router.push('/');
-                router.refresh();
-              }}
-            >
-              <PlusIcon />
-              <span className="md:sr-only">New Chat</span>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>New Chat</TooltipContent>
-        </Tooltip>
-      )}
+      <div className='flex gap-2'>
+        <Button
+          variant="outline"
+          className="size-7 p-0"
+          onClick={() => setOpenSettingSidebar(true)}
+        >
+          <Settings className='size-4' />
+        </Button>
+        <Button
+          variant="outline"
+          type="button"
+          className="py-1 h-7 px-2 rounded-md sm:block hidden"
+          onClick={() => setShowSignOutModal(true)}
+        >
+          Sign out
+        </Button>
+      </div>
 
-      {!isReadonly && (
+      <SignOutModal
+        showSignOutModal={showSignOutModal}
+        setShowSignOutModal={setShowSignOutModal}
+      />
+
+      <SidebarSettings
+        openSettingSidebar={openSettingSidebar}
+        setOpenSettingSidebar={setOpenSettingSidebar}
+      />
+
+      {/* {!isReadonly && (
         <ModelSelector
           selectedModelId={selectedModelId}
           className="order-1 md:order-2"
@@ -65,7 +85,7 @@ function PureChatHeader({
           selectedVisibilityType={selectedVisibilityType}
           className="order-1 md:order-3"
         />
-      )}
+      )} */}
 
       {/* <Button
         className="bg-zinc-900 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-zinc-200 text-zinc-50 dark:text-zinc-900 hidden md:flex py-1.5 px-2 h-fit md:h-[34px] order-4 md:ml-auto"

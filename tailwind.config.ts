@@ -6,6 +6,7 @@ const config: Config = {
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    "./node_modules/@revscale/prism/dist/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
     extend: {
@@ -66,7 +67,9 @@ const config: Config = {
           ring: 'hsl(var(--sidebar-ring))',
         },
         neutral: {
+          100: "var(--neutral-100)",
           200: "var(--neutral-200)",
+          300: "var(--neutral-300)",
           600: "var(--neutral-600)",
           900: "var(--neutral-900)",
         }
@@ -74,5 +77,6 @@ const config: Config = {
     },
   },
   plugins: [require('tailwindcss-animate'), require('@tailwindcss/typography')],
+  // presets: [require("@revscale/prism/tailwind")],
 };
 export default config;
