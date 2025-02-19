@@ -21,9 +21,9 @@ export async function GET() {
     const newSetting = await createSettings({
       userId: session.user.id,
     });
-    return Response.json(newSetting, { status: 200 });
+    return Response.json({ setting: newSetting }, { status: 200 });
   }
-  return Response.json(setting, { status: 200 });
+  return Response.json({ setting }, { status: 200 });
 }
 // expose  
 export async function PATCH(request: Request) {
