@@ -236,3 +236,7 @@ export const apiHeaders = {
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
+
+export const unixToISO = (timestamp: number) => {
+  return new Date(timestamp * 1000).toISOString();
+};
