@@ -18,7 +18,7 @@ export async function POST(request: Request) {
       const users = await getUser(body.email);
       const user = users[0];
       const payload = {
-        userId: user.id,
+        id: user.id,
         email: user.email,
         iat: Date.now() / 1000,
         exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24,

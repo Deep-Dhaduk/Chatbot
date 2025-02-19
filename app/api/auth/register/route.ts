@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
     console.log("newUser", newUser);
     const payload = {
-      userId: newUser.id,
+      id: newUser.id,
       email: newUser.email,
       iat: Date.now() / 1000,
       exp: Math.floor(Date.now() / 1000) + 60 * 60 * 24,
