@@ -4,11 +4,9 @@ import { apiHeaders } from "@/lib/utils";
 import { authGuard } from "@/lib/guards/auth.guard";
 export const maxDuration = 60;
 
-export async function GET(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
-  const { id } = await params;
+export async function GET(request: Request, context: any) {
+  const params = await context.params;
+  const id = params?.id;
 
   if (!id) {
     return new Response("Not Found", { status: 404 });
