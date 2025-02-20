@@ -1,5 +1,6 @@
 import { jwtVerify } from "jose";
-import { apiHeaders, unixToISO } from "../utils";
+import { unixToISO } from "../utils";
+import { auth } from "@/app/(auth)/auth";
 
 export const authGuard = async (request: Request) => {
   const token = request.headers.get("Authorization")?.replace("Bearer ", "");
@@ -7,7 +8,13 @@ export const authGuard = async (request: Request) => {
   const JWT_SECRET = process.env.JWT_SECRET || "";
 
   if (!token) {
-    return false;
+    const session = await auth();
+
+    if (!session) {
+      return false;
+    }
+
+    return session;
   }
 
   let payload;

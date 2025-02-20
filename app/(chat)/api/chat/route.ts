@@ -125,10 +125,13 @@ export async function POST(request: Request) {
   });
 }
 
-export async function DELETE(request: Request) {
-  // const { searchParams } = new URL(request.url);
-  // const id = searchParams.get("id");
-  const { id }: { id: string } = await request.json();
+export async function DELETE(request: Request, context: any) {
+  const params = await context.params;
+  let id = params?.id;
+  if (!params?.id) {
+    const { searchParams } = new URL(request.url);
+    id = searchParams.get("id");
+  }
 
   if (!id) {
     return new Response("Not Found", { status: 404 });
