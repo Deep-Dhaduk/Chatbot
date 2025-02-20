@@ -5,6 +5,7 @@ import {
   getDocumentsById,
   saveDocument,
 } from '@/lib/db/queries';
+import { authGuard } from '@/lib/guards/auth.guard';
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
     return new Response('Missing id', { status: 400 });
   }
 
-  const session = await auth();
+  const session: any = await authGuard(request);
 
   if (!session) {
     return new Response('Unauthorized', { status: 401 });

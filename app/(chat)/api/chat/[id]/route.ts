@@ -6,7 +6,11 @@ export const maxDuration = 60;
 
 export async function GET(request: Request, context: any) {
   const params = await context.params;
-  const id = params?.id;
+  let id = params?.id;
+  if (!params?.id) {
+    const { searchParams } = new URL(request.url);
+    id = searchParams.get("id");
+  }
 
   if (!id) {
     return new Response("Not Found", { status: 404 });
