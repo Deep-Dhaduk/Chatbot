@@ -31,6 +31,11 @@ export const login = async (
       redirect: false,
     });
 
+    // const result = await fetch('/api/auth/login', {
+    //   method: 'POST',
+    //   body: JSON.stringify(validatedData),
+    // });
+    // return await result.json();
     return { status: 'success' };
   } catch (error) {
     if (error instanceof z.ZodError) {

@@ -11,6 +11,12 @@ export const authConfig = {
   ],
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
+      const isAPI = nextUrl.pathname.startsWith('/api'); // Check if the request is for an API
+
+      if (isAPI) {
+        return true; // Always allow API routes to proceed without redirect
+      }
+
       const isLoggedIn = !!auth?.user;
       const isOnChat = nextUrl.pathname.startsWith('/');
       const isOnRegister = nextUrl.pathname.startsWith('/register');
