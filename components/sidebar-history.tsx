@@ -75,9 +75,9 @@ const PureChatItem = ({
   });
 
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isActive}>
-        <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)}>
+    <SidebarMenuItem className='!pl-2'>
+      <SidebarMenuButton asChild isActive={isActive} className='h-10'>
+        <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)} className='!text-neutral-900 text-xs py-3 !pl-4 hover:!bg-neutral-100 data-[state=open]:hover:!bg-neutral-100 data-[active=true]:!bg-neutral-100'>
           <span>{chat.title}</span>
         </Link>
       </SidebarMenuButton>
@@ -85,7 +85,7 @@ const PureChatItem = ({
       <DropdownMenu modal={true}>
         <DropdownMenuTrigger asChild>
           <SidebarMenuAction
-            className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground mr-0.5"
+            className="data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5"
             showOnHover={!isActive}
           >
             <MoreHorizontalIcon />
@@ -208,7 +208,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
   if (isLoading) {
     return (
       <SidebarGroup>
-        <div className="px-2 py-1 text-xs text-sidebar-foreground/50">
+        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
           Today
         </div>
         <SidebarGroupContent>
@@ -289,10 +289,10 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                 const groupedChats = groupChatsByDate(history);
 
                 return (
-                  <>
+                  <div className='space-y-4'>
                     {groupedChats.today.length > 0 && (
-                      <>
-                        <div className="px-2 py-1 text-xs text-sidebar-foreground/50">
+                      <div>
+                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
                           Today
                         </div>
                         {groupedChats.today.map((chat) => (
@@ -307,12 +307,12 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                             setOpenMobile={setOpenMobile}
                           />
                         ))}
-                      </>
+                      </div>
                     )}
 
                     {groupedChats.yesterday.length > 0 && (
-                      <>
-                        <div className="px-2 py-1 text-xs text-sidebar-foreground/50 mt-6">
+                      <div>
+                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
                           Yesterday
                         </div>
                         {groupedChats.yesterday.map((chat) => (
@@ -327,12 +327,12 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                             setOpenMobile={setOpenMobile}
                           />
                         ))}
-                      </>
+                      </div>
                     )}
 
                     {groupedChats.lastWeek.length > 0 && (
-                      <>
-                        <div className="px-2 py-1 text-xs text-sidebar-foreground/50 mt-6">
+                      <div>
+                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
                           Last 7 days
                         </div>
                         {groupedChats.lastWeek.map((chat) => (
@@ -347,12 +347,12 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                             setOpenMobile={setOpenMobile}
                           />
                         ))}
-                      </>
+                      </div>
                     )}
 
                     {groupedChats.lastMonth.length > 0 && (
-                      <>
-                        <div className="px-2 py-1 text-xs text-sidebar-foreground/50 mt-6">
+                      <div>
+                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
                           Last 30 days
                         </div>
                         {groupedChats.lastMonth.map((chat) => (
@@ -367,12 +367,12 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                             setOpenMobile={setOpenMobile}
                           />
                         ))}
-                      </>
+                      </div>
                     )}
 
                     {groupedChats.older.length > 0 && (
-                      <>
-                        <div className="px-2 py-1 text-xs text-sidebar-foreground/50 mt-6">
+                      <div>
+                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
                           Older
                         </div>
                         {groupedChats.older.map((chat) => (
@@ -387,9 +387,9 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                             setOpenMobile={setOpenMobile}
                           />
                         ))}
-                      </>
+                      </div>
                     )}
-                  </>
+                  </div>
                 );
               })()}
           </SidebarMenu>
@@ -406,7 +406,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete}>
+            <AlertDialogAction className='dark:bg-[#323845]' onClick={handleDelete}>
               Continue
             </AlertDialogAction>
           </AlertDialogFooter>

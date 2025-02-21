@@ -57,6 +57,11 @@
         --sidebar-accent-foreground: 240 5.9% 10%;
         --sidebar-border: 220 13% 91%;
         --sidebar-ring: 217.2 91.2% 59.8%;
+        --neutral-100: #F9FAFB;
+        --neutral-200: #E5E9F0;
+        --neutral-300: #A9B4CA;
+        --neutral-600: #50586D;
+        --neutral-900: #18181C;
     }
     .dark {
         --background: 240 10% 3.9%;
@@ -91,6 +96,11 @@
         --sidebar-accent-foreground: 240 4.8% 95.9%;
         --sidebar-border: 240 3.7% 15.9%;
         --sidebar-ring: 217.2 91.2% 59.8%;
+        --neutral-100: #21242A;
+        --neutral-200: #323845;
+        --neutral-300: #50586D;
+        --neutral-600: #9CA5B7;
+        --neutral-900: #F2F4F7;
     }
 }
 
@@ -101,20 +111,6 @@
 
     body {
         @apply bg-background text-foreground;
-    }
-
-    @font-face {
-        font-family: "geist";
-        font-style: normal;
-        font-weight: 100 900;
-        src: url(/fonts/geist.woff2) format("woff2");
-    }
-
-    @font-face {
-        font-family: "geist-mono";
-        font-style: normal;
-        font-weight: 100 900;
-        src: url(/fonts/geist-mono.woff2) format("woff2");
     }
 }
 

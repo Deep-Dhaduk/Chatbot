@@ -15,6 +15,7 @@ import { Messages } from './messages';
 import { VisibilityType } from './visibility-selector';
 import { useArtifactSelector } from '@/hooks/use-artifact';
 import { toast } from 'sonner';
+import { SuggestedActions } from './suggested-actions';
 
 export function Chat({
   id,
@@ -61,6 +62,7 @@ export function Chat({
     fetcher,
   );
 
+  const [uploadQueue, setUploadQueue] = useState<Array<string>>([]);
   const [attachments, setAttachments] = useState<Array<Attachment>>([]);
   const isArtifactVisible = useArtifactSelector((state) => state.isVisible);
 
@@ -74,34 +76,46 @@ export function Chat({
           isReadonly={isReadonly}
         />
 
-        <Messages
-          chatId={id}
-          isLoading={isLoading}
-          votes={votes}
-          messages={messages}
-          setMessages={setMessages}
-          reload={reload}
-          isReadonly={isReadonly}
-          isArtifactVisible={isArtifactVisible}
-        />
+        <div className={`md:p-6 p-4 h-[calc(100vh-112px)] overflow-auto ${messages.length === 0 && 'w-full lg:flex flex-col justify-center items-center'}`}>
+          <Messages
+            chatId={id}
+            isLoading={isLoading}
+            votes={votes}
+            messages={messages}
+            setMessages={setMessages}
+            reload={reload}
+            isReadonly={isReadonly}
+            isArtifactVisible={isArtifactVisible}
+          />
 
-        <form className="flex mx-auto px-4 bg-background pb-4 md:pb-6 gap-2 w-full md:max-w-3xl">
-          {!isReadonly && (
-            <MultimodalInput
-              chatId={id}
-              input={input}
-              setInput={setInput}
-              handleSubmit={handleSubmit}
-              isLoading={isLoading}
-              stop={stop}
-              attachments={attachments}
-              setAttachments={setAttachments}
-              messages={messages}
-              setMessages={setMessages}
-              append={append}
-            />
-          )}
-        </form>
+          {messages.length === 0 &&
+            attachments.length === 0 &&
+            uploadQueue.length === 0 && (
+              <SuggestedActions append={append} chatId={id} setInput={setInput}/>
+            )}
+        </div>
+
+        <div className='md:pb-6 pb-4 px-4 pt-2'>
+          <form className="flex mx-auto gap-2 w-full max-w-[700px] flex-1">
+            {!isReadonly && (
+              <MultimodalInput
+                chatId={id}
+                input={input}
+                setInput={setInput}
+                handleSubmit={handleSubmit}
+                isLoading={isLoading}
+                stop={stop}
+                attachments={attachments}
+                setAttachments={setAttachments}
+                messages={messages}
+                setMessages={setMessages}
+                append={append}
+                uploadQueue={uploadQueue}
+                setUploadQueue={setUploadQueue}
+              />
+            )}
+          </form>
+        </div>
       </div>
 
       <Artifact
