@@ -22,6 +22,7 @@ export type User = InferSelectModel<typeof user>;
 export const chat = pgTable("Chat", {
   id: uuid("id").primaryKey().notNull().defaultRandom(),
   createdAt: timestamp("createdAt").notNull(),
+  updatedAt: timestamp("updatedAt"),
   title: text("title").notNull(),
   userId: uuid("userId")
     .notNull()
@@ -186,6 +187,7 @@ export enum TechniqueEnum {
   PERFECT_WEBINAR_FORMULA_BY_RUSSEL_BRONSON = "perfect-webinar-formula-by-russel-bronson",
   PASTOR_FRAMEWORK = "pastor-framework",
   AIDA_COPYWRITING = "aida-copywriting",
+  FIVE_BASIC_OBJECTIONS_FRAMEWORK = "5-basic-objections-framework",
 }
 
 export type Setting = InferSelectModel<typeof setting>;

@@ -64,9 +64,23 @@ export async function saveChat({
     return await db.insert(chat).values({
       id,
       createdAt: new Date(),
+      updatedAt: new Date(),
       userId,
       title,
     });
+  } catch (error) {
+    console.error("Failed to save chat in database");
+    throw error;
+  }
+}
+
+export async function saveUpdateAtChat({ id }: { id: string }) {
+  try {
+    console.log("update date", new Date());
+    return await db
+      .update(chat)
+      .set({ updatedAt: new Date() })
+      .where(eq(chat.id, id));
   } catch (error) {
     console.error("Failed to save chat in database");
     throw error;
@@ -113,6 +127,7 @@ export async function getChatById({ id }: { id: string }) {
 //
 export async function saveMessages({ messages }: { messages: Array<Message> }) {
   try {
+    await saveUpdateAtChat({ id: messages[0].chatId });
     return await db.insert(message).values(messages);
   } catch (error) {
     console.error("Failed to save messages in database", error);
@@ -407,7 +422,6 @@ export async function saveSettings({
     throw error;
   }
 }
-
 
 export async function getSettingsById({ id }: { id: string }) {
   try {
