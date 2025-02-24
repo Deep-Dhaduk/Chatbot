@@ -255,9 +255,9 @@ function PureMultimodalInput({
         <AttachmentsButton fileInputRef={fileInputRef} isLoading={isLoading} />
       </div> */}
 
-      <div className="absolute bottom-0 right-10 size-9 !bg-transparent text-[#737B8F] flex items-center justify-center">
+      {/* <div className="absolute bottom-0 right-10 size-9 !bg-transparent text-[#737B8F] flex items-center justify-center">
         <Mic size={18} />
-      </div>
+      </div> */}
 
       <div className="absolute bottom-0 right-0 size-9 bg-neutral-900 rounded-r-lg dark:bg-neutral-200">
         {isLoading ? (
