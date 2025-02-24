@@ -437,3 +437,28 @@ export async function getSettingsById({ id }: { id: string }) {
     throw error;
   }
 }
+
+export async function deleteUserById(userId: string) {
+  try {
+    const listChats = await getChatsByUserId({ id: userId });
+    console.log("listChats", listChats);
+    const listChatIds = listChats.map((chat) => chat.id);
+    console.log("listChatIds", listChatIds);
+
+    await Promise.all([
+      await db.delete(setting).where(eq(setting.userId, userId)),
+      await db.delete(message).where(inArray(message.chatId, listChatIds)),
+      await db.delete(vote).where(inArray(vote.chatId, listChatIds)),
+      await db.delete(chat).where(eq(chat.userId, userId)),
+      await db.delete(document).where(eq(document.userId, userId)),
+    ]);
+
+    await db.delete(user).where(eq(user.id, userId));
+
+    return { message: "User deleted successfully" };
+  } catch (error) {
+    return new Response("Failed to delete user", {
+      status: 500,
+    });
+  }
+}
