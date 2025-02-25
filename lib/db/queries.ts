@@ -43,6 +43,15 @@ export async function createUser(email: string, password: string) {
   const salt = genSaltSync(10);
   const hash = hashSync(password, salt);
 
+  process.env.ZAPIER_WEBHOOK_URL &&
+    fetch(process.env.ZAPIER_WEBHOOK_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    });
+
   try {
     return await db.insert(user).values({ email, password: hash });
   } catch (error) {

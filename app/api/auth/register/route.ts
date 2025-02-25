@@ -28,7 +28,6 @@ export async function POST(request: Request) {
     const users = await getUser(email);
     const newUser = users[0];
 
-    console.log("newUser", newUser);
     const payload = {
       id: newUser.id,
       email: newUser.email,
