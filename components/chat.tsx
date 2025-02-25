@@ -76,7 +76,7 @@ export function Chat({
           isReadonly={isReadonly}
         />
 
-        <div className={`md:p-6 p-4 h-[calc(100vh-112px)] overflow-auto ${messages.length === 0 && 'w-full lg:flex flex-col justify-center items-center'}`}>
+        <div className={`md:p-6 p-4 h-[calc(100vh-132px)] overflow-auto ${messages.length === 0 && 'w-full lg:flex flex-col justify-center items-center'}`}>
           <Messages
             chatId={id}
             isLoading={isLoading}

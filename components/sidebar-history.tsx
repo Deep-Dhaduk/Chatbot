@@ -74,9 +74,74 @@ const PureChatItem = ({
     initialVisibility: chat.visibility,
   });
 
+  const [translateX, setTranslateX] = useState(0);
+  const [isSwiped, setIsSwiped] = useState(false);
+
+  const handleTouchStart = (event: any) => {
+    const touchStartX = event.touches[0].clientX;
+    event.currentTarget.dataset.startX = touchStartX.toString();
+  };
+
+  const handleTouchMove = (event: any) => {
+    event.preventDefault();
+    const touchStartX = Number(event.currentTarget.dataset.startX);
+    const touchCurrentX = event.touches[0].clientX;
+    const moveDistance = touchCurrentX - touchStartX;
+
+    // Allow swiping right to close
+    if (isSwiped && moveDistance > 0) {
+      setTranslateX(Math.min(moveDistance - 90, 0)); // Limit closing to 0
+    } else if (!isSwiped && moveDistance < 0) {
+      setTranslateX(Math.max(moveDistance, -90)); // Limit swipe left
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (translateX < -60) {
+      setIsSwiped(true);
+      setTranslateX(-90);
+    } else {
+      setIsSwiped(false);
+      setTranslateX(0);
+    }
+  };
+
+  // Tap anywhere to close
+  const handleClick = () => {
+    if (isSwiped) {
+      setIsSwiped(false);
+      setTranslateX(0);
+    }
+  };
+
   return (
-    <SidebarMenuItem className='!pl-2'>
-      <SidebarMenuButton asChild isActive={isActive} className='h-10'>
+    <SidebarMenuItem className='sm:!pl-2'>
+      <div className="relative overflow-hidden sm:hidden" onClick={handleClick}>
+        <div
+          className="absolute right-0 top-0 h-full pl-[7px] w-24 bg-[#F94D63] flex items-center justify-center text-white"
+          onClick={() => onDelete(chat.id)}
+        >
+          <TrashIcon />
+          <span className="ml-1 font-medium relative top-px">Delete</span>
+        </div>
+
+        <div
+          className={`flex items-center h-10 bg-white transition-transform duration-300 ease-in-out ${isSwiped ? "translate-x-[-90px] rounded-md " : "px-4"
+            }`}
+          style={{ transform: `translateX(${translateX}px)` }}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+        >
+          <SidebarMenuButton asChild isActive={isActive} className='h-10 px-4'>
+            <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)} className='!text-neutral-900 text-xs py-3 !pl-4 hover:!bg-neutral-100 data-[state=open]:hover:!bg-neutral-100 data-[active=true]:!bg-neutral-100'>
+              <span>{chat.title}</span>
+            </Link>
+          </SidebarMenuButton>
+        </div>
+      </div>
+
+      <SidebarMenuButton asChild isActive={isActive} className='h-10 sm:flex hidden'>
         <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)} className='!text-neutral-900 text-xs py-3 !pl-4 hover:!bg-neutral-100 data-[state=open]:hover:!bg-neutral-100 data-[active=true]:!bg-neutral-100'>
           <span>{chat.title}</span>
         </Link>
@@ -85,7 +150,7 @@ const PureChatItem = ({
       <DropdownMenu modal={true}>
         <DropdownMenuTrigger asChild>
           <SidebarMenuAction
-            className="data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5"
+            className="data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5 sm:!flex !hidden"
             showOnHover={!isActive}
           >
             <MoreHorizontalIcon />
@@ -93,46 +158,9 @@ const PureChatItem = ({
           </SidebarMenuAction>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent side="bottom" align="end">
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger className="cursor-pointer">
-              <ShareIcon />
-              <span>Share</span>
-            </DropdownMenuSubTrigger>
-            <DropdownMenuPortal>
-              <DropdownMenuSubContent>
-                <DropdownMenuItem
-                  className="cursor-pointer flex-row justify-between"
-                  onClick={() => {
-                    setVisibilityType('private');
-                  }}
-                >
-                  <div className="flex flex-row gap-2 items-center">
-                    <LockIcon size={12} />
-                    <span>Private</span>
-                  </div>
-                  {visibilityType === 'private' ? (
-                    <CheckCircleFillIcon />
-                  ) : null}
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="cursor-pointer flex-row justify-between"
-                  onClick={() => {
-                    setVisibilityType('public');
-                  }}
-                >
-                  <div className="flex flex-row gap-2 items-center">
-                    <GlobeIcon />
-                    <span>Public</span>
-                  </div>
-                  {visibilityType === 'public' ? <CheckCircleFillIcon /> : null}
-                </DropdownMenuItem>
-              </DropdownMenuSubContent>
-            </DropdownMenuPortal>
-          </DropdownMenuSub>
-
+        <DropdownMenuContent side="bottom" align="start" className='p-0.5 !w-[150px] border-neutral-200'>
           <DropdownMenuItem
-            className="cursor-pointer text-destructive focus:bg-destructive/15 focus:text-destructive dark:text-red-500"
+            className="cursor-pointer text-[#F94D63] focus:bg-[#F94D63]/15 focus:text-[#F94D63]"
             onSelect={() => onDelete(chat.id)}
           >
             <TrashIcon />
@@ -208,7 +236,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
   if (isLoading) {
     return (
       <SidebarGroup>
-        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
           Today
         </div>
         <SidebarGroupContent>
@@ -292,7 +320,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
                   <div className='space-y-4'>
                     {groupedChats.today.length > 0 && (
                       <div>
-                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+                        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
                           Today
                         </div>
                         {groupedChats.today.map((chat) => (
@@ -312,7 +340,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.yesterday.length > 0 && (
                       <div>
-                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+                        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
                           Yesterday
                         </div>
                         {groupedChats.yesterday.map((chat) => (
@@ -332,7 +360,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.lastWeek.length > 0 && (
                       <div>
-                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+                        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
                           Last 7 days
                         </div>
                         {groupedChats.lastWeek.map((chat) => (
@@ -352,7 +380,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.lastMonth.length > 0 && (
                       <div>
-                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+                        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
                           Last 30 days
                         </div>
                         {groupedChats.lastMonth.map((chat) => (
@@ -372,7 +400,7 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
 
                     {groupedChats.older.length > 0 && (
                       <div>
-                        <div className="px-2 pb-1 text-xs text-neutral-900 font-bold">
+                        <div className="sm:px-2 px-4 pb-1 text-xs text-neutral-900 font-bold">
                           Older
                         </div>
                         {groupedChats.older.map((chat) => (
@@ -396,19 +424,23 @@ export function SidebarHistory({ user }: { user: User | undefined }) {
         </SidebarGroupContent>
       </SidebarGroup>
       <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
+        <AlertDialogContent className='max-w-[560px] w-[calc(100%-32px)] rounded-xl sm:p-6 p-4'>
+          <AlertDialogHeader className='text-start'>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
               This action cannot be undone. This will permanently delete your
               chat and remove it from our servers.
             </AlertDialogDescription>
           </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction className='dark:bg-[#323845]' onClick={handleDelete}>
+          <AlertDialogFooter className='flex-row justify-end'>
+            <AlertDialogAction
+              onClick={handleDelete}
+              className='max-w-[140px] w-full text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'>
               Continue
             </AlertDialogAction>
+            <AlertDialogCancel className='max-w-[140px] w-full text-base font-medium !ml-3 mt-0 border-none bg-primary text-white hover:bg-primary/90 dark:bg-[#323845]'>
+              Cancel
+            </AlertDialogCancel>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

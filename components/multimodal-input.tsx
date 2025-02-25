@@ -21,7 +21,7 @@ import {
 import { toast } from 'sonner';
 import { useLocalStorage, useWindowSize } from 'usehooks-ts';
 
-import { sanitizeUIMessages } from '@/lib/utils';
+import { fetcher, sanitizeUIMessages } from '@/lib/utils';
 
 import { ArrowUpIcon, PaperclipIcon, StopIcon } from './icons';
 import { PreviewAttachment } from './preview-attachment';
@@ -114,7 +114,11 @@ function PureMultimodalInput({
   }, [input, setLocalStorageInput]);
 
   const handleInput = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setInput(event.target.value);
+    let value = event.target.value;
+    let formatted = value.replace(/(^\s*\w|[.!?]\s*\w)/g, (char) =>
+      char.toUpperCase()
+    );
+    setInput(formatted);
     adjustHeight();
   };
 
@@ -193,7 +197,7 @@ function PureMultimodalInput({
         setUploadQueue([]);
       }
     },
-    [setAttachments,setUploadQueue],
+    [setAttachments, setUploadQueue],
   );
 
   return (
@@ -229,15 +233,16 @@ function PureMultimodalInput({
 
       <Textarea
         ref={textareaRef}
-        placeholder="Tell me What do you want?"
+        placeholder="Ask me anything! I'm here to help."
         value={input}
         onChange={handleInput}
         className={cx(
-          'overflow-hidden resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-9 focus-visible:ring-offset-0 focus-visible:ring-1 pr-[70px]',
+          'resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-14 focus-visible:ring-offset-0 focus-visible:ring-1 pr-11',
           className,
         )}
         rows={1}
         autoFocus
+        autoCapitalize="sentences"
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey) {
             event.preventDefault();
@@ -259,7 +264,7 @@ function PureMultimodalInput({
         <Mic size={18} />
       </div> */}
 
-      <div className="absolute bottom-0 right-0 size-9 bg-neutral-900 rounded-r-lg dark:bg-neutral-200">
+      <div className="absolute bottom-2.5 right-3 size-9 bg-neutral-900 rounded-lg dark:bg-neutral-200">
         {isLoading ? (
           <StopButton stop={stop} setMessages={setMessages} />
         ) : (

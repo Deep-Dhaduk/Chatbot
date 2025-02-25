@@ -91,6 +91,13 @@ const components: Partial<Components> = {
       </h6>
     );
   },
+  p: ({ node, children, ...props }) => {
+    return (
+      <p className="break-all" {...props}>
+        {children}
+      </p>
+    );
+  },
 };
 
 const remarkPlugins = [remarkGfm];

@@ -55,8 +55,9 @@ const PurePreviewMessage = ({
     <AnimatePresence>
       <motion.div
         className="w-full mx-auto max-w-[700px] group/message"
-        initial={{ y: 5, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.3, ease: "easeOut" }}
         data-role={message.role}
       >
         <div
@@ -65,6 +66,7 @@ const PurePreviewMessage = ({
             {
               'w-full': mode === 'edit',
               'group-data-[role=user]/message:w-fit': mode !== 'edit',
+              'ml-auto max-w-[520px]': message.role === 'user'
             },
           )}
         >
@@ -78,7 +80,7 @@ const PurePreviewMessage = ({
           )}
 
           {message.role === 'user' && (
-            <div className="flex items-center rounded-full gap-2">
+            <div className="flex items-center justify-end rounded-full gap-2">
               <div className='size-8 flex items-center justify-center rounded-full bg-neutral-100 shadow'>
                 <UserIcon />
               </div>

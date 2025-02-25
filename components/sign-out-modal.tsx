@@ -28,7 +28,7 @@ const SignOutModal = ({ showSignOutModal, setShowSignOutModal }: SignOutModalPro
                 </AlertDialogHeader>
                 <AlertDialogFooter className='flex-row justify-end'>
                     <AlertDialogAction
-                        className='w-[140px] text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'
+                        className='max-w-[140px] w-full text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'
                         onClick={() => {
                             signOut({
                                 redirectTo: '/',
@@ -36,7 +36,7 @@ const SignOutModal = ({ showSignOutModal, setShowSignOutModal }: SignOutModalPro
                         }}>
                         Log Out
                     </AlertDialogAction>
-                    <AlertDialogCancel className='w-[140px] text-base font-medium !ml-3 mt-0 border-none bg-primary text-white hover:bg-primary/90 dark:bg-[#323845]'>
+                    <AlertDialogCancel className='max-w-[140px] w-full text-base font-medium !ml-3 mt-0 border-none bg-primary text-white hover:bg-primary/90 dark:bg-[#323845]'>
                         Cancel
                     </AlertDialogCancel>
                 </AlertDialogFooter>
