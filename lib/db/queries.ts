@@ -85,7 +85,6 @@ export async function saveChat({
 
 export async function saveUpdateAtChat({ id }: { id: string }) {
   try {
-    console.log("update date", new Date());
     return await db
       .update(chat)
       .set({ updatedAt: new Date() })
@@ -450,9 +449,7 @@ export async function getSettingsById({ id }: { id: string }) {
 export async function deleteUserById(userId: string) {
   try {
     const listChats = await getChatsByUserId({ id: userId });
-    console.log("listChats", listChats);
     const listChatIds = listChats.map((chat) => chat.id);
-    console.log("listChatIds", listChatIds);
 
     await Promise.all([
       await db.delete(setting).where(eq(setting.userId, userId)),

@@ -38,7 +38,6 @@ export async function POST(request: Request) {
       .setProtectedHeader({ alg: "HS256" })
       .sign(new TextEncoder().encode(JWT_SECRET));
 
-    console.log("token", token);
 
     return new Response(
       JSON.stringify({
@@ -52,7 +51,6 @@ export async function POST(request: Request) {
       }
     );
   } catch (error) {
-    console.log(error);
     return new Response(
       JSON.stringify({
         status: "error",

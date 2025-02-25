@@ -5,6 +5,7 @@ import { getDocumentById, saveSuggestions } from '@/lib/db/queries';
 import { Suggestion } from '@/lib/db/schema';
 import { generateUUID } from '@/lib/utils';
 import { myProvider } from '../models';
+import { suggestionPrompt } from '../prompts';
 
 interface RequestSuggestionsProps {
   session: Session;
@@ -37,8 +38,7 @@ export const requestSuggestions = ({
 
       const { elementStream } = streamObject({
         model: myProvider.languageModel('artifact-model'),
-        system:
-          'You are a help writing assistant. Given a piece of writing, please offer suggestions to improve the piece of writing and describe the change. It is very important for the edits to contain full sentences instead of just words. Max 5 suggestions.',
+        system: suggestionPrompt,
         prompt: document.content,
         output: 'array',
         schema: z.object({
