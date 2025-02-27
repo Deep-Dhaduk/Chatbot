@@ -50,7 +50,7 @@ export const generatePrompt = (tone: string, length: string, technique: string):
     .replace('{technique}', technique);
 };
 
-export const suggestionPrompt = `Generate 3 concise, relevant follow-up questions that:
+export const suggestionPrompt = `Generate 5 concise, relevant follow-up questions that:
 1. Build upon the previous conversation
 2. Explore different aspects of the topic
 3. Help users dive deeper into franchise-specific insights
@@ -86,6 +86,8 @@ def factorial(n):
 print(f"Factorial of 5 is: {factorial(5)}")
 \`\`\`
 `;
+
+export const recommendationPrompt = (messages:string) => `Generate five follow-up questions based on the user's last message which is "${messages}" and give some relevant question that user can ask to chat bot based on last user message. Just give me questions directly without writing anything formal before it.Remove any bullets points in the response but still get every question in separate line.`
 
 export const sheetPrompt = `
 You are a spreadsheet creation assistant. Create a spreadsheet in csv format based on the given prompt. The spreadsheet should contain meaningful column headers and data.
