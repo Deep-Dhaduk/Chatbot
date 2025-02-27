@@ -6,15 +6,10 @@ import { ChatRequestOptions, CreateMessage, Message } from 'ai';
 import { memo } from 'react';
 
 interface SuggestedActionsProps {
-  chatId: string;
-  append: (
-    message: Message | CreateMessage,
-    chatRequestOptions?: ChatRequestOptions,
-  ) => Promise<string | null | undefined>;
   setInput:(value: string) => void;
 }
 
-function PureSuggestedActions({ chatId, append,setInput }: SuggestedActionsProps) {
+function PureSuggestedActions({ setInput }: SuggestedActionsProps) {
   const suggestedActions = [
     {
       title: 'What are the key considerations when evaluating a franchise opportunity?',

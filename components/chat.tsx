@@ -50,6 +50,7 @@ export function Chat({
     sendExtraMessageFields: true,
     generateId: generateUUID,
     onFinish: () => {
+      getSuggestions();
       mutate('/api/history');
     },
     onError: (error) => {
@@ -64,7 +65,30 @@ export function Chat({
 
   const [uploadQueue, setUploadQueue] = useState<Array<string>>([]);
   const [attachments, setAttachments] = useState<Array<Attachment>>([]);
+  const [suggestions,setSuggestions] = useState<Array<string>>([]);
+
   const isArtifactVisible = useArtifactSelector((state) => state.isVisible);
+
+  const getSuggestions = async () => {
+    try {
+      const response = await fetch('/api/recommendations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ messages: input }),
+      });
+  
+      if (!response.ok) {
+        throw new Error('Failed to fetch suggestions');
+      }
+  
+      const { suggestions } = await response.json();
+      setSuggestions(suggestions);
+    } catch (error) {
+      console.error("Error fetching suggestions:", error);
+    }
+  }
 
   return (
     <>
@@ -86,12 +110,14 @@ export function Chat({
             reload={reload}
             isReadonly={isReadonly}
             isArtifactVisible={isArtifactVisible}
+            suggestions={suggestions}
+            setInput={setInput}
           />
 
           {messages.length === 0 &&
             attachments.length === 0 &&
             uploadQueue.length === 0 && (
-              <SuggestedActions append={append} chatId={id} setInput={setInput}/>
+              <SuggestedActions setInput={setInput}/>
             )}
         </div>
 
@@ -112,6 +138,7 @@ export function Chat({
                 append={append}
                 uploadQueue={uploadQueue}
                 setUploadQueue={setUploadQueue}
+                setSuggestions={setSuggestions}
               />
             )}
           </form>

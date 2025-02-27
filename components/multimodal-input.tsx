@@ -44,7 +44,8 @@ function PureMultimodalInput({
   handleSubmit,
   className,
   setUploadQueue,
-  uploadQueue
+  uploadQueue,
+  setSuggestions
 }: {
   chatId: string;
   input: string;
@@ -67,7 +68,8 @@ function PureMultimodalInput({
   ) => void;
   className?: string;
   setUploadQueue: Dispatch<SetStateAction<string[]>>,
-  uploadQueue: string[]
+  uploadQueue: string[];
+  setSuggestions?:Dispatch<SetStateAction<string[]>>
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { width } = useWindowSize();
@@ -124,12 +126,16 @@ function PureMultimodalInput({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const submitForm = useCallback(() => {
+  const submitForm = useCallback(async () => {
+    if (setSuggestions) {
+      setSuggestions([]);
+    }
     window.history.replaceState({}, '', `/chat/${chatId}`);
 
-    handleSubmit(undefined, {
-      experimental_attachments: attachments,
-    });
+     handleSubmit(undefined, {
+        experimental_attachments: attachments,
+      });
+   
 
     setAttachments([]);
     setLocalStorageInput('');

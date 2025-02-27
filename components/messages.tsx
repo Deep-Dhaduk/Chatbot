@@ -1,4 +1,5 @@
 import { ChatRequestOptions, Message } from 'ai';
+import QuerySuggestions from './query-suggestions';
 import { PreviewMessage, ThinkingMessage } from './message';
 import { useScrollToBottom } from './use-scroll-to-bottom';
 import { memo } from 'react';
@@ -19,6 +20,8 @@ interface MessagesProps {
   ) => Promise<string | null | undefined>;
   isReadonly: boolean;
   isArtifactVisible: boolean;
+  suggestions: string[];
+  setInput: (value: string) => void;
 }
 
 const staticActions = [
@@ -52,7 +55,10 @@ function PureMessages({
   setMessages,
   reload,
   isReadonly,
+  suggestions,
+  setInput
 }: MessagesProps) {
+
   const [messagesContainerRef, messagesEndRef] =
     useScrollToBottom<HTMLDivElement>();
 
@@ -88,15 +94,11 @@ function PureMessages({
       {
         messages.map((message, index) => (
           <PreviewMessage
-            key={message.id}
+            key={index}
             chatId={chatId}
             message={message}
             isLoading={isLoading && messages.length - 1 === index}
-            vote={
-              votes
-                ? votes.find((vote) => vote.messageId === message.id)
-                : undefined
-            }
+            vote={votes?.find((vote) => vote.messageId === message.id)}
             setMessages={setMessages}
             reload={reload}
             isReadonly={isReadonly}
@@ -110,6 +112,8 @@ function PureMessages({
         messages[messages.length - 1].role === 'user' && <ThinkingMessage />
       }
 
+      <QuerySuggestions setInput={setInput} suggestions={suggestions} />
+
       <div
         ref={messagesEndRef}
         className="shrink-0 min-w-[24px] -mt-6"
@@ -122,7 +126,7 @@ export const Messages = memo(PureMessages, (prevProps, nextProps) => {
   if (prevProps.isArtifactVisible && nextProps.isArtifactVisible) return true;
 
   if (prevProps.isLoading !== nextProps.isLoading) return false;
-  if (prevProps.isLoading && nextProps.isLoading) return false;
+  if (prevProps.suggestions.length !== nextProps.suggestions.length) return false;
   if (prevProps.messages.length !== nextProps.messages.length) return false;
   if (!equal(prevProps.messages, nextProps.messages)) return false;
   if (!equal(prevProps.votes, nextProps.votes)) return false;
