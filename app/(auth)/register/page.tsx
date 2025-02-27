@@ -16,6 +16,7 @@ export default function Page() {
 
   const [email, setEmail] = useState('');
   const [isSuccessful, setIsSuccessful] = useState(false);
+  const [isFormValid, setIsFormValid] = useState(false);
 
   const [state, formAction] = useActionState<RegisterActionState, FormData>(
     register,
@@ -49,8 +50,8 @@ export default function Page() {
       <div className='flex-1 w-full flex items-center justify-center'>
         <div className="w-full sm:max-w-[480px] max-w-[400px] overflow-hidden rounded-xl flex flex-col gap-6 sm:py-10 sm:border border-neutral-200">
           <h3 className="sm:text-2xl text-xl leading-8 font-bold text-neutral-900 text-center">Create an Account</h3>
-          <AuthForm action={handleSubmit} defaultEmail={email}>
-            <SubmitButton isSuccessful={isSuccessful}>Sign Up</SubmitButton>
+          <AuthForm action={handleSubmit} defaultEmail={email} setIsFormValid={setIsFormValid}>
+            <SubmitButton isSuccessful={isSuccessful} disabled={!isFormValid}>Sign Up</SubmitButton>
             <p className="text-center text-neutral-900">
               {'Already have an account? '}
               <Link

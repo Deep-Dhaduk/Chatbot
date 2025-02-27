@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Form from 'next/form';
 
 import { Input } from './ui/input';
@@ -10,14 +10,27 @@ export function AuthForm({
   action,
   children,
   defaultEmail = '',
+  setIsFormValid
 }: {
   action: NonNullable<
     string | ((formData: FormData) => void | Promise<void>) | undefined
   >;
   children: React.ReactNode;
   defaultEmail?: string;
+  setIsFormValid?:any
 }) {
   const [showPassword, setShowPassword] = useState(false)
+  const [email, setEmail] = useState(defaultEmail);
+  const [password, setPassword] = useState('');
+
+
+  useEffect(() => {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const isValid = emailRegex.test(email) && password.length >=1;
+      setIsFormValid(isValid);
+
+  }, [email, password]);
+  
   return (
     <Form action={action} className="flex flex-col gap-6 sm:px-10 px-4">
       <div className='flex flex-col sm:gap-6 gap-4'>
@@ -39,6 +52,7 @@ export function AuthForm({
             required
             autoFocus
             defaultValue={defaultEmail}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </div>
 
@@ -58,6 +72,7 @@ export function AuthForm({
               type={showPassword ? "text" : "password"}
               placeholder='Enter your password'
               required
+              onChange={(e) => setPassword(e.target.value)}
             />
             <Button
               type="button"

@@ -237,7 +237,7 @@ function PureMultimodalInput({
         value={input}
         onChange={handleInput}
         className={cx(
-          'resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-14 focus-visible:ring-offset-0 focus-visible:ring-1 pr-11',
+          'resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-14 focus-visible:ring-offset-0 focus-visible:ring-1 pr-14 no-scrollBar',
           className,
         )}
         rows={1}

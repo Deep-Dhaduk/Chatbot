@@ -9,9 +9,11 @@ import { Button } from './ui/button';
 export function SubmitButton({
   children,
   isSuccessful,
+  disabled
 }: {
   children: React.ReactNode;
   isSuccessful: boolean;
+  disabled?:any
 }) {
   const { pending } = useFormStatus();
 
@@ -19,7 +21,7 @@ export function SubmitButton({
     <Button
       type={pending ? 'button' : 'submit'}
       aria-disabled={pending || isSuccessful}
-      disabled={pending || isSuccessful}
+      disabled={disabled}
       className="relative dark:bg-neutral-200"
     >
       {(pending || isSuccessful) && (

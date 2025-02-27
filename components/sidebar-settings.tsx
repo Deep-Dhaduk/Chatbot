@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from 'react'
+import { signOut } from 'next-auth/react';  
 import { toast } from 'sonner';
 import { Sheet, SheetContent } from './ui/sheet';
 import { Button } from './ui/button';
@@ -110,6 +111,28 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
         }
     };
 
+    const handledelete = async () => {
+        try {
+            const response = await fetch(`/api/user`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Failed to delete user: ${response.statusText}`);
+            }
+
+            toast.success("User Deleted Successfully")
+            await signOut({
+                redirectTo: '/',
+            });
+
+        } catch (error) {
+            console.error('Error deleting user:', error);
+            toast.success("Failed to delete user")
+        }
+    }
+
     const getSettingData = async () => {
         const result = await fetcher('/api/setting')
         setTheme(result?.setting?.darkMode === true ? "dark" : "light")
@@ -125,13 +148,7 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
         getSettingData()
     }, [])
 
-    const toggleDarkMode = async () => {
-        const response = await fetch('/api/setting', {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(selectedOptions?.darkMode)
-        });
-    }
+
 
     return (
         <Sheet open={openSettingSidebar} onOpenChange={setOpenSettingSidebar}>
@@ -185,7 +202,8 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
                                     </AlertDialogHeader>
                                     <AlertDialogFooter className='flex-row justify-end'>
                                         <AlertDialogAction
-                                            className='max-w-[140px] w-full text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'>
+                                            className='max-w-[140px] w-full text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'
+                                            onClick={handledelete}>
                                             Delete
                                         </AlertDialogAction>
                                         <AlertDialogCancel className='max-w-[140px] w-full text-base font-medium !ml-3 mt-0 border-none bg-primary text-white hover:bg-primary/90 dark:bg-[#323845]'>

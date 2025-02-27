@@ -177,3 +177,7 @@
 .dark .loading-chat {
     filter: invert(1) sepia(1) saturate(0);
 }
+
+.no-scrollBar::-webkit-scrollbar {
+    display: none;
+}
