@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useState } from 'react'
-import { signOut } from 'next-auth/react';  
+import { signOut } from 'next-auth/react';
 import { toast } from 'sonner';
 import { Sheet, SheetContent } from './ui/sheet';
 import { Button } from './ui/button';
@@ -45,7 +45,6 @@ const options = {
 
 const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarSettingsProps) => {
     const { setTheme, theme } = useTheme();
-    const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [selectedOptions, setSelectedOptions] = useState({
         darkMode: theme === 'dark',
         tone: '',
@@ -111,28 +110,6 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
         }
     };
 
-    const handledelete = async () => {
-        try {
-            const response = await fetch(`/api/user`, {
-                method: 'DELETE',
-                headers: { 'Content-Type': 'application/json' }
-            });
-
-            if (!response.ok) {
-                throw new Error(`Failed to delete user: ${response.statusText}`);
-            }
-
-            toast.success("User Deleted Successfully")
-            await signOut({
-                redirectTo: '/',
-            });
-
-        } catch (error) {
-            console.error('Error deleting user:', error);
-            toast.success("Failed to delete user")
-        }
-    }
-
     const getSettingData = async () => {
         const result = await fetcher('/api/setting')
         setTheme(result?.setting?.darkMode === true ? "dark" : "light")
@@ -147,8 +124,6 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
     useEffect(() => {
         getSettingData()
     }, [])
-
-
 
     return (
         <Sheet open={openSettingSidebar} onOpenChange={setOpenSettingSidebar}>
@@ -174,7 +149,7 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
                         <SidebarContent className='p-4 gap-0 h-[calc(100%-69px)] justify-between'>
                             <div>
                                 <div className='flex justify-between items-center mb-6'>
-                                    <h5 className='text-neutral-900 text-xs font-bold'>Dark Mode</h5>
+                                    <h5 className='text-neutral-900 text-sm font-bold'>Dark Mode</h5>
                                     <div
                                         onClick={() => handleSelectionChange("darkMode", !selectedOptions.darkMode)}
                                         className={`relative w-[26px] h-4 flex items-center rounded-full p-px transition-colors duration-300 border border-neutral-200 ${selectedOptions.darkMode ? "bg-white" : "bg-[#F2F4F7]"}`}
@@ -184,34 +159,13 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
                                         />
                                     </div>
                                 </div>
-                                <h4 className='text-neutral-900 font-bold text-sm mb-4'>Writing Settings</h4>
+                                <h4 className='text-neutral-900 font-medium text-sm mb-4'>Writing Settings</h4>
                                 <div className='space-y-4'>
                                     <SelectionGroup title="Tone" type="tone" />
                                     <SelectionGroup title="Length" type="length" />
                                     <SelectionGroup title="Technique" type="technique" />
                                 </div>
                             </div>
-                            <Button type="button" onClick={() => setShowDeleteDialog(true)} variant="ghost" className='!bg-transparent !w-fit !p-0 !h-fit !text-[#F94D63]'><TrashIcon />Delete Account</Button>
-                            <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
-                                <AlertDialogContent className='max-w-[560px] w-[calc(100%-32px)] rounded-xl sm:p-6 p-4'>
-                                    <AlertDialogHeader className='text-start'>
-                                        <AlertDialogTitle>Delete Account</AlertDialogTitle>
-                                        <AlertDialogDescription>
-                                            You’re about to delete your FranChat account. Stay connected for expert franchise insights and personalized recommendations.
-                                        </AlertDialogDescription>
-                                    </AlertDialogHeader>
-                                    <AlertDialogFooter className='flex-row justify-end'>
-                                        <AlertDialogAction
-                                            className='max-w-[140px] w-full text-base font-medium m-0 border border-neutral-200 !bg-transparent text-neutral-900'
-                                            onClick={handledelete}>
-                                            Delete
-                                        </AlertDialogAction>
-                                        <AlertDialogCancel className='max-w-[140px] w-full text-base font-medium !ml-3 mt-0 border-none bg-primary text-white hover:bg-primary/90 dark:bg-[#323845]'>
-                                            Cancel
-                                        </AlertDialogCancel>
-                                    </AlertDialogFooter>
-                                </AlertDialogContent>
-                            </AlertDialog>
                         </SidebarContent>
                         <SidebarFooter className='border-t border-neutral-200 p-4'>
                             <Button type="submit" className="py-1.5 h-9 w-full dark:bg-[#323845]">

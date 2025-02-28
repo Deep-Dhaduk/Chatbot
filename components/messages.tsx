@@ -59,12 +59,8 @@ function PureMessages({
   setInput
 }: MessagesProps) {
 
-  const [messagesContainerRef, messagesEndRef] =
-    useScrollToBottom<HTMLDivElement>();
-
   return (
     <div
-      ref={messagesContainerRef}
       className="flex flex-col min-w-0 max-w-[700px] mx-auto gap-6 w-full"
     >
       {/* {messages.length === 0 && <Overview />} */}
@@ -77,7 +73,7 @@ function PureMessages({
             {staticActions.map((staticAction, index) => (
               <div
                 key={index}
-                className="text-left border border-neutral-200 rounded-xl p-4 gap-2.5 !bg-transparent flex items-center"
+                className="text-left border border-neutral-200 rounded-xl p-3.5 gap-2.5 !bg-transparent flex items-center"
               >
                 {staticAction.icon}
                 <div>
@@ -114,10 +110,6 @@ function PureMessages({
 
       <QuerySuggestions setInput={setInput} suggestions={suggestions} />
 
-      <div
-        ref={messagesEndRef}
-        className="shrink-0 min-w-[24px] -mt-6"
-      />
     </div >
   );
 }

@@ -274,8 +274,11 @@ export const ThinkingMessage = () => {
           <p className='text-neutral-900 font-bold text-xs leading-5'>FranChat</p>
         </div>
 
-        <div className="flex flex-col gap-2 w-full">
-          <Image src="/images/loading.gif" alt='loading' width={77} height={34} className='h-[34px] object-cover loading-chat'  />
+        <div className="flex w-full items-center">
+          <div className="text-neutral-900 text-xs">
+            Thinking
+          </div>
+          <Image src="/images/loading.gif" alt='loading' width={55} height={36} className='h-[36px] object-cover loading-chat -ml-1' />
         </div>
       </div>
     </motion.div>

@@ -181,3 +181,7 @@
 .no-scrollBar::-webkit-scrollbar {
     display: none;
 }
+
+.history-tooltip div:has(.sidebar-history) {
+    left: 92px !important;
+}

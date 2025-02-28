@@ -6,7 +6,7 @@ import { ChatRequestOptions, CreateMessage, Message } from 'ai';
 import { memo } from 'react';
 
 interface SuggestedActionsProps {
-  setInput:(value: string) => void;
+  setInput: (value: string) => void;
 }
 
 function PureSuggestedActions({ setInput }: SuggestedActionsProps) {
@@ -44,7 +44,7 @@ function PureSuggestedActions({ setInput }: SuggestedActionsProps) {
             exit={{ opacity: 0, y: 20 }}
             transition={{ delay: 0.05 * index }}
             key={`suggested-action-${suggestedAction.title}-${index}`}
-            // className={index > 1 ? 'hidden sm:block' : 'block'}
+          // className={index > 1 ? 'hidden sm:block' : 'block'}
           >
             <Button
               variant="ghost"
@@ -57,7 +57,7 @@ function PureSuggestedActions({ setInput }: SuggestedActionsProps) {
                 //   content: suggestedAction.action,
                 // });
               }}
-              className="text-left border border-neutral-200 rounded-xl p-4 text-sm text-neutral-900 w-full justify-start h-auto whitespace-normal"
+              className="text-left border border-neutral-200 rounded-xl p-3 text-sm text-neutral-900 w-full justify-start h-auto whitespace-normal"
             >
               {suggestedAction.title}
             </Button>

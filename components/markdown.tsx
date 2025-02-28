@@ -93,7 +93,7 @@ const components: Partial<Components> = {
   },
   p: ({ node, children, ...props }) => {
     return (
-      <p className="break-words" {...props}>
+      <p {...props} style={{ wordBreak: 'break-word' }}>
         {children}
       </p>
     );

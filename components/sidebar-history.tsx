@@ -49,6 +49,8 @@ import {
 import type { Chat } from '@/lib/db/schema';
 import { fetcher } from '@/lib/utils';
 import { useChatVisibility } from '@/hooks/use-chat-visibility';
+import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip';
+import { MoreVerticalIcon } from 'lucide-react';
 
 type GroupedChats = {
   today: Chat[];
@@ -141,11 +143,20 @@ const PureChatItem = ({
         </div>
       </div>
 
-      <SidebarMenuButton asChild isActive={isActive} className='h-10 sm:flex hidden'>
-        <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)} className='!text-neutral-900 text-xs py-3 !pl-4 hover:!bg-neutral-100 data-[state=open]:hover:!bg-neutral-100 data-[active=true]:!bg-neutral-100'>
-          <span>{chat.title}</span>
-        </Link>
-      </SidebarMenuButton>
+      <div className='history-tooltip'>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <SidebarMenuButton asChild isActive={isActive} className='h-10 sm:flex hidden'>
+              <Link href={`/chat/${chat.id}`} onClick={() => setOpenMobile(false)} className='!text-neutral-900 text-xs py-3 !pl-4 hover:!bg-neutral-100 data-[state=open]:hover:!bg-neutral-100 data-[active=true]:!bg-neutral-100'>
+                <span>{chat.title}</span>
+              </Link>
+            </SidebarMenuButton>
+          </TooltipTrigger>
+          <TooltipContent side='bottom' align='start' className='text-xs sidebar-history pointer-events-none'>
+            {chat.title}
+          </TooltipContent>
+        </Tooltip>
+      </div>
 
       <DropdownMenu modal={true}>
         <DropdownMenuTrigger asChild>
@@ -153,7 +164,7 @@ const PureChatItem = ({
             className="data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5 sm:!flex !hidden"
             showOnHover={!isActive}
           >
-            <MoreHorizontalIcon />
+            <MoreVerticalIcon />
             <span className="sr-only">More</span>
           </SidebarMenuAction>
         </DropdownMenuTrigger>

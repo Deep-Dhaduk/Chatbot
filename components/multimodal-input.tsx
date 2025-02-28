@@ -69,7 +69,7 @@ function PureMultimodalInput({
   className?: string;
   setUploadQueue: Dispatch<SetStateAction<string[]>>,
   uploadQueue: string[];
-  setSuggestions?:Dispatch<SetStateAction<string[]>>
+  setSuggestions?: Dispatch<SetStateAction<string[]>>
 }) {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { width } = useWindowSize();
@@ -78,7 +78,7 @@ function PureMultimodalInput({
     if (textareaRef.current) {
       adjustHeight();
     }
-  }, []);
+  }, [input]);
 
   const adjustHeight = () => {
     if (textareaRef.current) {
@@ -90,7 +90,7 @@ function PureMultimodalInput({
   const resetHeight = () => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = '98px';
+      textareaRef.current.style.height = '38px';
     }
   };
 
@@ -132,10 +132,10 @@ function PureMultimodalInput({
     }
     window.history.replaceState({}, '', `/chat/${chatId}`);
 
-     handleSubmit(undefined, {
-        experimental_attachments: attachments,
-      });
-   
+    handleSubmit(undefined, {
+      experimental_attachments: attachments,
+    });
+
 
     setAttachments([]);
     setLocalStorageInput('');
@@ -243,7 +243,7 @@ function PureMultimodalInput({
         value={input}
         onChange={handleInput}
         className={cx(
-          'resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit !h-14 focus-visible:ring-offset-0 focus-visible:ring-1 pr-14 no-scrollBar',
+          'resize-none rounded-lg !text-sm bg-[#F9FAFB] dark:bg-transparent border-neutral-200 !min-h-fit max-h-[210px] focus-visible:ring-offset-0 focus-visible:ring-1 pr-14 no-scrollBar',
           className,
         )}
         rows={1}
@@ -270,7 +270,7 @@ function PureMultimodalInput({
         <Mic size={18} />
       </div> */}
 
-      <div className="absolute bottom-2.5 right-3 size-9 bg-neutral-900 rounded-lg dark:bg-neutral-200">
+      <div className="absolute bottom-[7px] right-[7px] size-6 bg-neutral-900 rounded-md dark:bg-neutral-200 flex items-center justify-center">
         {isLoading ? (
           <StopButton stop={stop} setMessages={setMessages} />
         ) : (
@@ -329,14 +329,14 @@ function PureStopButton({
 }) {
   return (
     <Button
-      className="p-0 size-9 !bg-transparent !rounded-r-lg"
+      className="p-0 size-3.5 !bg-transparent !rounded-r-lg [&_svg]:size-3.5"
       onClick={(event) => {
         event.preventDefault();
         stop();
         setMessages((messages) => sanitizeUIMessages(messages));
       }}
     >
-      <StopIcon size={14} />
+      <StopIcon />
     </Button>
   );
 }
@@ -354,14 +354,14 @@ function PureSendButton({
 }) {
   return (
     <Button
-      className="p-0 size-9 !bg-transparent !rounded-r-lg"
+      className="p-0 size-3.5 !bg-transparent !rounded-r-lg [&_svg]:size-3.5"
       onClick={(event) => {
         event.preventDefault();
         submitForm();
       }}
       disabled={input.length === 0 || uploadQueue.length > 0}
     >
-      <Send size={14} />
+      <Send />
     </Button>
   );
 }
