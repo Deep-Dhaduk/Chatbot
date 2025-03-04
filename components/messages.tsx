@@ -98,6 +98,7 @@ function PureMessages({
             setMessages={setMessages}
             reload={reload}
             isReadonly={isReadonly}
+            isLastMessage={messages.length - 1 === index }
           />
         ))
       }

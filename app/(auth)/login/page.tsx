@@ -35,7 +35,7 @@ export default function Page() {
       setIsSuccessful(true);
       router.refresh();
     }
-  }, [state.status, router]);
+  }, [state, router]);
 
   const handleSubmit = (formData: FormData) => {
     setEmail(formData.get('email') as string);
@@ -49,16 +49,26 @@ export default function Page() {
         <div className="w-full sm:max-w-[480px] max-w-[400px] overflow-hidden rounded-xl flex flex-col gap-6 sm:py-10 sm:border border-neutral-200">
           <h3 className="sm:text-2xl text-xl leading-8 font-bold text-neutral-900 text-center">Sign in to your account</h3>
           <AuthForm action={handleSubmit} defaultEmail={email} setIsFormValid={setIsFormValid}>
-            <SubmitButton isSuccessful={isSuccessful} disabled={!isFormValid}>Login</SubmitButton>
-            <p className="text-center text-neutral-900">
-              {"Don't have an account? "}
-              <Link
-                href="/register"
-                className="font-bold text-neutral-900 hover:underline"
-              >
-                Sign up
-              </Link>
-            </p>
+            <div className='flex flex-col gap-6'>
+              <div className='text-end mt-2'>
+                <Link
+                  href="/forgot-password"
+                  className="font-bold text-neutral-900 hover:underline"
+                >
+                  Forgot Password?
+                </Link>
+              </div>
+              <SubmitButton isSuccessful={isSuccessful} disabled={!isFormValid}>Login</SubmitButton>
+              <p className="text-center text-neutral-900">
+                {"Don't have an account? "}
+                <Link
+                  href="/register"
+                  className="font-bold text-neutral-900 hover:underline"
+                >
+                  Sign up
+                </Link>
+              </p>
+            </div>
           </AuthForm>
         </div>
       </div>

@@ -45,7 +45,7 @@ function PureMultimodalInput({
   className,
   setUploadQueue,
   uploadQueue,
-  setSuggestions
+  setSuggestions,
 }: {
   chatId: string;
   input: string;

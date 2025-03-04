@@ -32,7 +32,7 @@ export function AuthForm({
   }, [email, password]);
   
   return (
-    <Form action={action} className="flex flex-col gap-6 sm:px-10 px-4">
+    <Form action={action} className="flex flex-col sm:px-10 px-4">
       <div className='flex flex-col sm:gap-6 gap-4'>
         <div className="flex flex-col gap-2">
           <Label

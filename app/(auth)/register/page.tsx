@@ -51,16 +51,18 @@ export default function Page() {
         <div className="w-full sm:max-w-[480px] max-w-[400px] overflow-hidden rounded-xl flex flex-col gap-6 sm:py-10 sm:border border-neutral-200">
           <h3 className="sm:text-2xl text-xl leading-8 font-bold text-neutral-900 text-center">Create an Account</h3>
           <AuthForm action={handleSubmit} defaultEmail={email} setIsFormValid={setIsFormValid}>
-            <SubmitButton isSuccessful={isSuccessful} disabled={!isFormValid}>Sign Up</SubmitButton>
-            <p className="text-center text-neutral-900">
-              {'Already have an account? '}
-              <Link
-                href="/login"
-                className="font-bold text-neutral-900 hover:underline"
-              >
-                Log In
-              </Link>
-            </p>
+            <div className='flex flex-col gap-6 mt-6'>
+              <SubmitButton isSuccessful={isSuccessful} disabled={!isFormValid}>Sign Up</SubmitButton>
+              <p className="text-center text-neutral-900">
+                {'Already have an account? '}
+                <Link
+                  href="/login"
+                  className="font-bold text-neutral-900 hover:underline"
+                >
+                  Log In
+                </Link>
+              </p>
+            </div>
           </AuthForm>
         </div>
       </div>

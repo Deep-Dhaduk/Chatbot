@@ -7,7 +7,7 @@ import { sendResetPasswordEmail } from "@/lib/loops/sendEmail";
 export async function POST(request: Request) {
   try {
     const { email } = await request.json();
-    const JWT_SECRET = process.env.JWT_SECRET || "";
+    const JWT_SECRET = process.env.FORGOT_PASSWORD_JWT_SECRET || "";
 
     // Fetch user
     const users = await getUser(email);
@@ -18,6 +18,7 @@ export async function POST(request: Request) {
 
       const resetToken = await new SignJWT({email})
         .setProtectedHeader({ alg: "HS256" })
+        .setExpirationTime("1d") 
         .sign(new TextEncoder().encode(JWT_SECRET));
 
     // Send forgot email

@@ -2,7 +2,7 @@
 
 import type { Attachment, Message } from 'ai';
 import { useChat } from 'ai/react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useSWR, { useSWRConfig } from 'swr';
 
 import { ChatHeader } from '@/components/chat-header';
@@ -67,6 +67,40 @@ export function Chat({
   const [attachments, setAttachments] = useState<Array<Attachment>>([]);
   const [suggestions,setSuggestions] = useState<Array<string>>([]);
 
+  useEffect(() => {
+    setInput('');
+  }, []);
+
+  useEffect(() => {
+    const lastUserMessage = [...messages].reverse().find(msg => msg.role === "user");
+
+    const getHistorySuggestions = async () => {
+      setSuggestions([]);
+      try {
+        const response = await fetch('/api/recommendations', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ messages: lastUserMessage?.content }),
+        });
+    
+        if (!response.ok) {
+          throw new Error('Failed to fetch suggestions');
+        }
+    
+        const { suggestions } = await response.json();
+        setSuggestions(suggestions);
+      } catch (error) {
+        console.error("Error fetching suggestions:", error);
+      }
+    }
+    if(messages.length > 0) {
+      getHistorySuggestions();
+    }
+    
+  },[])
+  
   const isArtifactVisible = useArtifactSelector((state) => state.isVisible);
 
   const getSuggestions = async () => {

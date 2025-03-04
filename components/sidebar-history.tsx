@@ -128,7 +128,7 @@ const PureChatItem = ({
         </div>
 
         <div
-          className={`flex items-center h-10 bg-white transition-transform duration-300 ease-in-out ${isSwiped ? "translate-x-[-90px] rounded-md " : "px-4"
+          className={`flex items-center h-10 bg-white dark:bg-[#18181c] transition-transform duration-300 ease-in-out ${isSwiped ? "translate-x-[-90px] rounded-md " : "px-4"
             }`}
           style={{ transform: `translateX(${translateX}px)` }}
           onTouchStart={handleTouchStart}
@@ -161,7 +161,7 @@ const PureChatItem = ({
       <DropdownMenu modal={true}>
         <DropdownMenuTrigger asChild>
           <SidebarMenuAction
-            className="data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5 sm:!flex !hidden"
+            className="top-2.5 data-[state=open]:!bg-neutral-100 hover:!bg-neutral-100 mr-0.5 peer-data-[size=default]/menu-button:top-2.5 sm:!flex !hidden"
             showOnHover={!isActive}
           >
             <MoreVerticalIcon />

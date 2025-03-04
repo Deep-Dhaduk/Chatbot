@@ -135,7 +135,7 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
             >
                 <div className="flex size-full flex-col">
                     <SidebarHeader className='p-4 border-b border-b-neutral-200 flex-row justify-between'>
-                        <p className='text-neutral-900 font-medium text-base leading-6'>Settings</p>
+                        <p className='text-neutral-900 font-bold text-base leading-6'>Settings</p>
                         <Button
                             variant="ghost"
                             type="button"
@@ -149,7 +149,7 @@ const SidebarSettings = ({ openSettingSidebar, setOpenSettingSidebar }: SidebarS
                         <SidebarContent className='p-4 gap-0 h-[calc(100%-69px)] justify-between'>
                             <div>
                                 <div className='flex justify-between items-center mb-6'>
-                                    <h5 className='text-neutral-900 text-sm font-bold'>Dark Mode</h5>
+                                    <h5 className='text-neutral-900 text-sm font-medium'>Dark Mode</h5>
                                     <div
                                         onClick={() => handleSelectionChange("darkMode", !selectedOptions.darkMode)}
                                         className={`relative w-[26px] h-4 flex items-center rounded-full p-px transition-colors duration-300 border border-neutral-200 ${selectedOptions.darkMode ? "bg-white" : "bg-[#F2F4F7]"}`}

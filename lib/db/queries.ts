@@ -39,6 +39,23 @@ export async function getUser(email: string): Promise<Array<User>> {
   }
 }
 
+export async function updateUserPassword(email: string, password: string): Promise<void> {
+  try {
+    const salt = genSaltSync(10);
+    const hash = hashSync(password, salt);
+
+    await db
+      .update(user)
+      .set({ password: hash })
+      .where(eq(user.email, email));
+
+    console.log(`Password updated successfully for user: ${email}`);
+  } catch (error) {
+    console.error("Failed to update password for user:", email);
+    throw error;
+  }
+}
+
 export async function createUser(email: string, password: string) {
   const salt = genSaltSync(10);
   const hash = hashSync(password, salt);

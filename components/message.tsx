@@ -3,7 +3,7 @@
 import type { ChatRequestOptions, Message } from 'ai';
 import cx from 'classnames';
 import { AnimatePresence, motion } from 'framer-motion';
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 
 import type { Vote } from '@/lib/db/schema';
 
@@ -27,10 +27,12 @@ import { MessageEditor } from './message-editor';
 import { DocumentPreview } from './document-preview';
 import { MessageReasoning } from './message-reasoning';
 import Image from 'next/image';
+import { CheckIcon, ClipboardIcon } from 'lucide-react';
 
 const PurePreviewMessage = ({
   chatId,
   message,
+  isLastMessage,
   vote,
   isLoading,
   setMessages,
@@ -41,6 +43,7 @@ const PurePreviewMessage = ({
   message: Message;
   vote: Vote | undefined;
   isLoading: boolean;
+  isLastMessage?: boolean;
   setMessages: (
     messages: Message[] | ((messages: Message[]) => Message[]),
   ) => void;
@@ -50,7 +53,27 @@ const PurePreviewMessage = ({
   isReadonly: boolean;
 }) => {
   const [mode, setMode] = useState<'view' | 'edit'>('view');
+  const [showCopy, setShowCopy] = useState(false);
 
+  useEffect(() => {
+    if (!isLoading) {
+      if (isLastMessage) {
+        if (message?.content?.trim()) setShowCopy(true);
+      } else {
+        setShowCopy(true)
+      }
+    }
+  }, [isLoading]);
+
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = () => {
+    if (!message.content) return;
+    navigator.clipboard.writeText(message.content).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
   return (
     <AnimatePresence>
       <motion.div
@@ -108,7 +131,7 @@ const PurePreviewMessage = ({
             )}
 
             {(message.content || message.reasoning) && mode === 'view' && (
-              <div className="flex flex-row gap-2 items-start">
+              <div className="flex flex-col gap-2 items-start">
                 {/* {message.role === 'user' && !isReadonly && (
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -131,6 +154,17 @@ const PurePreviewMessage = ({
                 >
                   <Markdown>{message.content as string}</Markdown>
                 </div>
+                {message.role === 'assistant' && showCopy && (
+                  <Button
+                    variant="outline"
+                    className="ml-auto h-6 py-1 px-2 gap-2 rounded-md text-xs [&_svg]:size-3.5"
+                    onClick={handleCopy}
+                    aria-label="Copy to clipboard"
+                  >
+                    {copied ? <CheckIcon /> : <ClipboardIcon />}
+                    Copy
+                  </Button>
+                )}
               </div>
             )}
 
