@@ -65,7 +65,10 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Toaster position="top-center" />
+          <Toaster position="top-center" toastOptions={{
+            className: 'w-auto max-w-fit px-4 py-2 text-sm'
+          }}
+          />
           {children}
         </ThemeProvider>
       </body>
