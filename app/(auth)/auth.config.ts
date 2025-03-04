@@ -22,13 +22,14 @@ export const authConfig = {
       const isOnRegister = nextUrl.pathname.startsWith('/register');
       const isOnLogin = nextUrl.pathname.startsWith('/login');
       const isOnForgotPassword = nextUrl.pathname.startsWith('/forgot-password'); 
+      const isOnResetPassword = nextUrl.pathname.startsWith('/reset-password');
 
-      if (isLoggedIn && (isOnLogin || isOnRegister || isOnForgotPassword)) {
+      if (isLoggedIn && (isOnLogin || isOnRegister || isOnForgotPassword || isOnResetPassword)) {
         return Response.redirect(new URL('/', nextUrl as unknown as URL));
       }
 
 
-      if (isOnRegister || isOnLogin || isOnForgotPassword) {
+      if (isOnRegister || isOnLogin || isOnForgotPassword || isOnResetPassword) {
         return true; // Always allow access to register, login, and forgot password pages
       }
 

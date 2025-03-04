@@ -46,7 +46,10 @@ const ResetPassword = () => {
             if (!response.ok) {
                 setError(data.message || "Something went wrong.");
             } else {
-                alert("Password successfully reset!");
+                toast.error("Password successfully reset!");
+                setTimeout(() => {
+                    router.push("/login");
+                }, 2000);
             }
         } catch (error) {
             setError("Network error. Please try again.");
