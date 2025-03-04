@@ -26,6 +26,6 @@ export async function POST(request: Request) {
 
     return new Response(JSON.stringify({ status: "success", message: "Email sent successfully" }), { status: 200 });
   } catch (error: any) {
-    return new Response(JSON.stringify({ status: "error", message: error.message || "Internal server error" }), { status: 500 });
+    return new Response(JSON.stringify({ status: "error", message: "Link has been expired. please try to forgot password again!" }), { status: 500 });
   }
 }

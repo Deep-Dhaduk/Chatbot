@@ -31,7 +31,7 @@ export default function Page() {
     } else if (state.status === 'failed') {
       toast.error('Failed to create account');
     } else if (state.status === 'invalid_data') {
-      toast.error('Failed validating your submission!');
+      toast.error('Invalid Email or Password');
     } else if (state.status === 'success') {
       toast.success('Account created successfully');
       setIsSuccessful(true);

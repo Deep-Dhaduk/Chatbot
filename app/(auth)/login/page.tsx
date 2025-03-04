@@ -29,7 +29,7 @@ export default function Page() {
     if (state.status === 'failed') {
       toast.error('Invalid credentials!');
     } else if (state.status === 'invalid_data') {
-      toast.error('Failed validating your submission!');
+      toast.error('Invalid Email or Password');
     } else if (state.status === 'success') {
       toast.success('Logged in successfully');
       setIsSuccessful(true);

@@ -20,7 +20,7 @@ const ForgotPassword = ({ setStep,setEmail,email }: ForgotPasswordProps) => {
             const response = await fetch(`/api/auth/forgot-password`, {
                 method: 'POST',
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email }),
+                body: JSON.stringify({ email: email.toLowerCase() }),
             });
 
             const data = await response.json();
