@@ -27,7 +27,7 @@ export default function Page() {
 
   useEffect(() => {
     if (state.status === 'failed') {
-      toast.error('Invalid credentials!');
+      toast.error('Email or password is incorrect');
     } else if (state.status === 'invalid_data') {
       toast.error('Email or password is incorrect');
     } else if (state.status === 'success') {
