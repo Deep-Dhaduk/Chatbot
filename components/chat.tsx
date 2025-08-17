@@ -31,6 +31,7 @@ export function Chat({
   isReadonly: boolean;
 }) {
   const { mutate } = useSWRConfig();
+  
 
   const {
     messages,
@@ -47,7 +48,6 @@ export function Chat({
     body: { id, selectedChatModel: selectedChatModel },
     initialMessages,
     experimental_throttle: 100,
-    sendExtraMessageFields: true,
     generateId: generateUUID,
     onFinish: () => {
       getSuggestions();
